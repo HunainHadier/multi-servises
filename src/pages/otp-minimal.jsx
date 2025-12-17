@@ -1,0 +1,35 @@
+import React, { useEffect } from 'react'
+import OtpVerifyForm from '@/components/authentication/OtpVerifyForm'
+import { isLoggedIn } from '@/utils/auth';
+import { useNavigate } from 'react-router-dom';
+
+const OtpMinimal = () => {
+
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        if (isLoggedIn()) {
+            navigate("/"); // ✅ Already logged-in users should not see verify page
+        }
+    }, [navigate]);
+
+    return (
+        <main className="auth-minimal-wrapper">
+            <div className="auth-minimal-inner">
+                <div className="minimal-card-wrapper">
+                    <div className="card mb-4 mt-5 mx-4 mx-sm-0 position-relative">
+                        <div className="wd-50 bg-white p-2 rounded-circle shadow-lg position-absolute translate-middle top-0 start-50">
+                            <img src="/images/logo-abbr.png" alt="img" className="img-fluid" />
+                        </div>
+                        <div className="card-body p-sm-5">
+                            <OtpVerifyForm />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+    )
+}
+
+export default OtpMinimal
